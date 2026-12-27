@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import type { Resource } from "../data/resources";
+import { useEffect, useState } from "react";
+import type { Resource, ResourcePrompt } from "../data/resources";
 import { CONTACT } from "../data/site";
 import { useContent } from "../data/content";
 import { usePrefs } from "../lib/prefs";
@@ -128,6 +128,46 @@ export function ResourcesPage() {
 
 /* ── L'article ────────────────────────────────────────────────────────── */
 
+/** Un prompt ou une commande, avec son bouton « Copier ». */
+function PromptBlock({ p }: { p: ResourcePrompt }) {
+  const { t } = usePrefs();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(id);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(p.text);
+      setCopied(true);
+    } catch {
+      /* Presse-papiers refusé : le texte reste sélectionnable à la main. */
+    }
+  };
+
+  return (
+    <li className="on-scroll rounded-[18px] bg-paper-2 p-5 sm:p-6">
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="font-display text-[17px] leading-snug font-semibold text-ink">{p.title}</h3>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={`${t("Copier", "Copy")} : ${p.title}`}
+          className="press shrink-0 rounded-full bg-ink px-4 py-2.5 text-[14px] font-bold text-paper"
+        >
+          <span aria-live="polite">{copied ? t("Copié", "Copied") : t("Copier", "Copy")}</span>
+        </button>
+      </div>
+      <p className="mt-4 text-[16px] leading-[1.6] whitespace-pre-line text-ink [overflow-wrap:anywhere]">
+        {p.text}
+      </p>
+    </li>
+  );
+}
+
 export function ResourcePage({ r }: { r: Resource }) {
   const { site, resources } = useContent();
   const { lang, t } = usePrefs();
@@ -195,6 +235,19 @@ export function ResourcePage({ r }: { r: Resource }) {
                   </p>
                 ))}
               </div>
+
+              {r.prompts && r.prompts.length > 0 && (
+                <div className="mt-12">
+                  <h2 className="on-scroll font-display text-[clamp(1.4rem,3.6vw,2rem)] leading-tight font-semibold tracking-[-0.02em] text-ink">
+                    {t("À copier-coller", "Copy and paste")}
+                  </h2>
+                  <ul className="mt-6 space-y-4">
+                    {r.prompts.map((p) => (
+                      <PromptBlock key={p.title} p={p} />
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {r.useCases && r.useCases.length > 0 && (
                 <div className="mt-12">

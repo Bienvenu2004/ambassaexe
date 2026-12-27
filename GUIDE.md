@@ -215,6 +215,18 @@ son prix. C'est elle qui transforme un téléchargement en vente.
 la liste `FREEBIES`, et mets `published: false`. Elle disparaît de la section, du catalogue
 et des compteurs. Garde-en au moins une : une section vide ne s'affiche pas du tout.
 
+### Ajouter la ressource d'un short
+
+Chaque short qui dit « le lien est sur mon site » a sa fiche dans `src/data/resources.ts`
+(texte anglais dans `src/data/en/resources.ts`, même identifiant). Les prompts et les
+commandes vont dans `prompts` : chacun s'affiche avec un bouton « Copier ».
+
+L'image se fabrique à partir de la miniature du short, depuis le dossier `chaine-youtube` :
+
+```bash
+node couvertures-site.mjs <identifiant-de-la-miniature>=<slug-de-la-fiche>
+```
+
 ### Fabriquer ou modifier une fiche gratuite
 
 Les quatre PDF sont construits par un script, à partir du texte déjà écrit pour les guides :
