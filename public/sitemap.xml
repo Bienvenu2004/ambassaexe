@@ -32,6 +32,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ambassaexe.vercel.app/ressource/cinetic-motion-design</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ambassaexe.vercel.app/ressource/11-skills-youtube</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

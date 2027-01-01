@@ -50,6 +50,68 @@ export interface Resource {
 }
 
 export const RESOURCES: Resource[] = [
+
+  {
+    id: "r-cinetic",
+    slug: "cinetic-motion-design",
+    title: "Cinetic : ton motion design de pro avec Claude",
+    excerpt:
+      "Installe Cinetic dans Claude Code ou Codex, prépare Python et FFmpeg, puis demande ta première pub avec un prompt prêt à copier.",
+    body: [
+      "Cinetic est un plugin gratuit et libre (licence MIT) de Leon Lin. Il donne à ton agent les règles d'un directeur artistique : l'histoire, le rythme, les transitions, le son et le contrôle des images.",
+      "Étape 1. Installe le plugin. Dans Claude Code, tape les deux commandes ci-dessous, l'une après l'autre. Dans Codex, les commandes se tapent dans ton terminal.",
+      "Étape 2. Installe Python 3.10 ou plus récent et FFmpeg. Ce sont eux qui fabriquent le fichier vidéo sur ton ordinateur. Sous Windows, deux commandes suffisent, puis ferme et rouvre ton terminal.",
+      "Étape 3. Ajoute les bibliothèques de dessin et de son avec la commande pip, dans le dossier de ton film.",
+      "Étape 4. Décris ta pub comme à une agence : le produit, l'ambiance, la durée, le format. Demande aussi le code source, pour pouvoir changer un mot et relancer.",
+    ],
+    image: "cinetic-motion-design",
+    imageAlt: "Trois affiches de pub, un soda, un burger et une montre ouverte, avec un petit robot et une table de montage",
+    links: [
+      {
+        label: "Cinetic sur GitHub",
+        url: "https://github.com/Leonxlnx/cinetic",
+        note: "Le dépôt officiel, avec les films de lancement et la documentation.",
+      },
+    ],
+    prompts: [
+      {
+        title: "Installer dans Claude Code (une ligne à la fois)",
+        text: "/plugin marketplace add Leonxlnx/cinetic\n/plugin install cinetic@cinetic",
+      },
+      {
+        title: "Installer dans Codex (dans ton terminal)",
+        text: "codex plugin marketplace add Leonxlnx/cinetic\ncodex plugin add cinetic@cinetic",
+      },
+      {
+        title: "Python et FFmpeg sous Windows",
+        text: "winget install Python.Python.3.12\nwinget install Gyan.FFmpeg",
+      },
+      {
+        title: "Les bibliothèques Python",
+        text: "python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless",
+      },
+      {
+        title: "Ta première pub",
+        text: "Utilise Cinetic Studio pour créer une pub verticale de 15 secondes, en 1080 x 1920 et 60 images par seconde.\n\nProduit : [ton produit, en une phrase]\nAmbiance : [trois adjectifs et deux couleurs]\nMoment fort : [ce que l'on doit retenir, par exemple le produit qui s'ouvre pièce par pièce]\nTexte à l'écran : [ton slogan]\n\nMontre-moi d'abord le déroulé et une image de chaque plan. Attends mon accord avant le rendu. Livre la vidéo, le code source et la liste des sons avec leur licence.",
+      },
+      {
+        title: "Changer un détail et relancer",
+        text: "Garde tout le film. Change seulement [la couleur, le goût, le slogan] : mets [nouvelle valeur]. Montre-moi une image avant et après, puis relance le rendu.",
+      },
+    ],
+    useCases: [
+      "Une pub de produit pour une petite marque",
+      "Le film de lancement d'une application",
+      "Une vidéo courte à proposer à tes clients",
+    ],
+    notice: {
+      title: "Avant de commencer",
+      text: "Cinetic est gratuit, mais il te faut un abonnement à Claude ou à Codex pour faire travailler l'agent. Une première version demande souvent plusieurs corrections. Les trois pubs de la vidéo sont les nôtres, pour des marques inventées : elles utilisent aussi three.js pour la 3D. Les films officiels de Leon Lin ne sont pas libres de droits : ne les réutilise pas comme les tiens.",
+    },
+    date: "2027-01-01",
+    published: true,
+    tags: ["Claude Code", "Vidéo", "Motion design"],
+  },
   {
     id: "r-11-skills-youtube",
     slug: "11-skills-youtube",
