@@ -65,7 +65,7 @@ export const RESOURCES: Resource[] = [
       "Étape 4. Décris ta pub comme à une agence : le produit, l'ambiance, la durée, le format. Demande aussi le code source, pour pouvoir changer un mot et relancer.",
     ],
     image: "cinetic-motion-design",
-    imageAlt: "Trois affiches de pub, un soda, un burger et une montre ouverte, avec un petit robot et une table de montage",
+    imageAlt: "Le logo de Cinetic v3, « Motion design for coding agents », entouré d'images de son film de lancement",
     links: [
       {
         label: "Cinetic sur GitHub",

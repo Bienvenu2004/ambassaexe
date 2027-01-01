@@ -17,7 +17,7 @@ export const RESOURCES_EN: Record<string, Partial<Resource>> = {
       "Step 3. Add the drawing and sound libraries with the pip command, in your film's folder.",
       "Step 4. Describe your ad as you would to an agency: the product, the mood, the length, the format. Ask for the source code too, so you can change one word and run it again.",
     ],
-    imageAlt: "Three ad posters, a soda, a burger and an opened watch, with a small robot and an editing timeline",
+    imageAlt: "The Cinetic v3 logo, \"Motion design for coding agents\", surrounded by pictures from its launch film",
     links: [
       {
         label: "Cinetic on GitHub",
